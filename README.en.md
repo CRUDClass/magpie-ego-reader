@@ -91,6 +91,18 @@ Then have an agent `web_fetch` a URL that returned 403 before: it should return 
 1. Set **Read pages with** back to Magpie's default (clear `pageReader`).
 2. Remove the plugin by the name `magpie plugin list` shows (or from Plugins → Installed).
 
+## Automatic publishing
+
+`.github/workflows/publish.yml` runs on a pushed `v*` tag: it checks the tag equals `v` + the `package.json` version, runs `npm ci` and `npm test`, then runs `npm publish` with the repository secret `NPM_TOKEN`.
+
+```sh
+# Bump package.json version to X.Y.Z and commit to main first
+git tag vX.Y.Z
+git push origin vX.Y.Z
+```
+
+OIDC trusted publishing on npm is also possible: bind `publish.yml` in the npm website, or run `npm trust github magpie-ego-reader --file publish.yml --repository CRUDClass/magpie-ego-reader --allow-publish` (requires npm 2FA).
+
 ## Magpie plugin compliance
 
 - `package.json` sits at the repository root; `main` points to `index.mjs`, whose only export is the default async function (helpers live in `src/ego.mjs`, because every exported function of the entry file is called as a plugin).

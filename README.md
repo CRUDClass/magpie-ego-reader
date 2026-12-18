@@ -93,6 +93,18 @@ jq -r .pageReader ~/.config/magpie/settings.json   # 应为 magpie-ego-reader:eg
 1. 把 **Read pages with** 改回 Magpie 默认（清掉 `pageReader`）。
 2. `magpie plugin list` 找到插件名后移除（也可在 Plugins → Installed 里移除）。
 
+## 自动发布
+
+`.github/workflows/publish.yml` 在推送 `v*` tag 时运行：先检查 tag 是否等于 `v` + `package.json` 的 version，再执行 `npm ci`、`npm test`，最后用仓库 secret `NPM_TOKEN` 执行 `npm publish`。
+
+```sh
+# 先把 package.json 的 version 改成 X.Y.Z 并提交到 main
+git tag vX.Y.Z
+git push origin vX.Y.Z
+```
+
+也可以在 npm 网站用 OIDC Trusted Publisher 绑定 `publish.yml`（`npm trust github magpie-ego-reader --file publish.yml --repository CRUDClass/magpie-ego-reader --allow-publish`，需要 npm 2FA）。
+
 ## 插件规范符合性
 
 - 仓库根有 `package.json`；`main` 指向 `index.mjs`，入口只导出默认 async 函数（不导出 helper，helper 在 `src/ego.mjs`，符合“入口的每个导出函数都会被当作插件调用”的规则）。
