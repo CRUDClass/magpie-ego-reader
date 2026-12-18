@@ -1,6 +1,6 @@
 {
   "name": "magpie-ego-reader",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Magpie page-reader plugin: read web pages with the local Ego Lite browser for web_fetch",
   "type": "module",
   "main": "index.mjs",
@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "check": "node --check index.mjs && node --check src/ego.mjs",
-    "test": "node --test test/hook.test.mjs test/ego.test.mjs",
+    "test": "node --test test/hook.test.mjs test/ego.test.mjs test/package.test.mjs",
     "test:live": "EGO_E2E=1 node --test test/live.test.mjs"
   },
   "engines": {
@@ -22,6 +22,8 @@
   "keywords": [
     "magpie",
     "magpie-plugin",
+    "opencode",
+    "opencode-plugin",
     "web-fetch",
     "page-reader",
     "ego-lite",
