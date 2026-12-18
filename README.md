@@ -104,7 +104,7 @@ jq -r .pageReader ~/.config/magpie/settings.json   # 应为 magpie-ego-reader:eg
 
 ## 实测页面
 
-`EGO_E2E=1` 的测试除了百度百科回归，还真实读取了：example.com、Python.org、RFC 9110 长文（>10 万字符）、Hacker News、中国政府网、httpbin（无 title 页面）、百度首页、MDN `Document.title`、GitHub 仓库页，以及一个本地 JavaScript 渲染 fixture。共 11 项通过。
+`EGO_E2E=1` 的测试除了百度百科回归，还真实读取了：example.com、Python.org、RFC 9110 长文（>10 万字符）、Hacker News、httpbin（无 title 页面）、百度首页、MDN `Document.title`、GitHub 仓库页，以及一个本地 JavaScript 渲染 fixture。共 10 项通过。
 
 ## 开发
 

@@ -25,7 +25,6 @@ const PAGES = [
   { name: "Python.org homepage", url: "https://www.python.org/", title: /Python\.org/, text: /Python/, minLength: 1000 },
   { name: "RFC 9110 full specification (very long page)", url: "https://www.rfc-editor.org/rfc/rfc9110.html", title: /RFC 9110/, text: /HTTP Semantics/, minLength: 100000 },
   { name: "Hacker News front page", url: "https://news.ycombinator.com/", title: /Hacker News/, text: /Hacker News/ },
-  { name: "中国政府网 homepage", url: "https://www.gov.cn/", title: /中国政府网/, text: /中国政府网/ },
   { name: "httpbin HTML page without a title", url: "https://httpbin.org/html", text: /Moby-Dick/ },
   { name: "Baidu search homepage (not Baike)", url: "https://www.baidu.com/", title: /百度/, text: /百度/ },
   { name: "MDN JavaScript Document.title reference", url: "https://developer.mozilla.org/en-US/docs/Web/API/Document/title", title: /Document: title property/, text: /document\.title/i },

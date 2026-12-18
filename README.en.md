@@ -102,7 +102,7 @@ Then have an agent `web_fetch` a URL that returned 403 before: it should return 
 
 ## Live-tested pages
 
-Besides the Baike regression, the `EGO_E2E=1` suite reads example.com, Python.org, RFC 9110 (a >100k-character page), Hacker News, gov.cn, httpbin (a page with no title), Baidu's homepage, MDN's `Document.title` page, the GitHub repo page, and a local JavaScript-rendered fixture. 11 pass.
+Besides the Baike regression, the `EGO_E2E=1` suite reads example.com, Python.org, RFC 9110 (a >100k-character page), Hacker News, httpbin (a page with no title), Baidu's homepage, MDN's `Document.title` page, the GitHub repo page, and a local JavaScript-rendered fixture. 10 pass.
 
 ## Development
 
