@@ -31,7 +31,7 @@ export function buildPageScript(url) {
 export function findEgoBrowser(env = process.env) {
   const candidates = [];
   if (env.EGO_BROWSER_BIN) candidates.push(env.EGO_BROWSER_BIN);
-  candidates.push(path.join(os.homedir(), ".local", "bin", "ego-browser"));
+  candidates.push(path.join(os.homedir(), ".local", "bin", process.platform === "win32" ? "ego-browser.exe" : "ego-browser"));
   if (process.platform === "darwin") {
     candidates.push("/opt/homebrew/bin/ego-browser", "/usr/local/bin/ego-browser");
   }

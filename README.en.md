@@ -1,5 +1,7 @@
 # magpie-ego-reader
 
+<img src="assets/icon.svg" width="96" alt="magpie-ego-reader icon">
+
 [![test](https://github.com/CRUDClass/magpie-ego-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/CRUDClass/magpie-ego-reader/actions/workflows/ci.yml)
 
 A page-reader plugin for [Magpie](https://github.com/yetone/magpie): let `web_fetch` read a page with the local [ego(lite)](https://github.com/citrolabs/ego-lite) browser.
@@ -13,7 +15,7 @@ It is for pages that block plain HTTP clients with an anti-bot challenge (for ex
 | Magpie | A build with search-hook `read` support; tested on **0.1.6651**. The capability landed in [e8afcfc5](https://github.com/yetone/magpie/commit/e8afcfc5) (2026-12-04); older builds have no `Read pages with`. |
 | ego(lite) | Installed and **running**; tested on **0.6.5.32**. https://github.com/citrolabs/ego-lite |
 | ego-browser CLI | `ego-browser` on PATH, at `~/.local/bin/ego-browser`, or an absolute path in `EGO_BROWSER_BIN`. `ego-browser --version` should print a version. |
-| OS | Tested on macOS; Linux and Windows are untested. |
+| OS | Measured on macOS; ego(lite) supports macOS and Windows (Windows untested for this plugin); Linux is not supported by ego(lite) yet. |
 | Network | The URL to read must be reachable (and open in ego(lite)). |
 | Search API | Optional. Not needed to read a known URL; `web_search` still needs its own API (SearXNG, Tavily, Brave, ...). |
 | Node.js | Development and tests only, >=20. Magpie runs plugins on its bundled Bun; installing the plugin needs no Node. |
@@ -96,6 +98,11 @@ Then have an agent `web_fetch` a URL that returned 403 before: it should return 
 - `magpie.name` is one line <= 80 bytes; each `magpie.summary` language is one line <= 300 bytes.
 - No runtime dependencies and no install scripts; Magpie runs it on its bundled Bun.
 - The GitHub repository carries the `magpie-plugin` topic; `LICENSE` is MIT and `repository` matches the npm package metadata.
+- No machine paths are baked in: `ego-browser` is found via `EGO_BROWSER_BIN`, `PATH` and `$HOME/.local/bin`; on Windows put the full path of `ego-browser.exe` in `EGO_BROWSER_BIN`.
+
+## Live-tested pages
+
+Besides the Baike regression, the `EGO_E2E=1` suite reads example.com, Python.org, RFC 9110 (a >100k-character page), Hacker News, gov.cn, httpbin (a page with no title), Baidu's homepage, MDN's `Document.title` page, the GitHub repo page, and a local JavaScript-rendered fixture. 11 pass.
 
 ## Development
 

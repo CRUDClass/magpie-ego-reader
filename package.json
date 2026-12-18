@@ -1,6 +1,6 @@
 {
   "name": "magpie-ego-reader",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Magpie page-reader plugin: read web pages with the local Ego Lite browser for web_fetch",
   "type": "module",
   "main": "index.mjs",
@@ -9,7 +9,8 @@
     "src",
     "README.md",
     "README.en.md",
-    "LICENSE"
+    "LICENSE",
+    "assets"
   ],
   "scripts": {
     "check": "node --check index.mjs && node --check src/ego.mjs",
@@ -45,6 +46,7 @@
     "summary": {
       "zh": "用本机 Ego Lite 浏览器读取网页；在 Settings › Web search › Read pages with 选择 Ego Lite Reader。",
       "en": "Read web pages with the local Ego Lite browser; pick Ego Lite Reader in Settings › Web search › Read pages with."
-    }
+    },
+    "icon": "https://raw.githubusercontent.com/CRUDClass/magpie-ego-reader/main/assets/icon.svg"
   }
 }

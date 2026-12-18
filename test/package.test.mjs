@@ -56,3 +56,11 @@ test("repository metadata points at the published repository", () => {
   assert.match(pkg.repository.url, /github\.com\/CRUDClass\/magpie-ego-reader/);
   assert.match(pkg.homepage, /github\.com\/CRUDClass\/magpie-ego-reader/);
 });
+
+test("magpie.icon points to the shipped SVG in this repository", async () => {
+  const icon = new URL(pkg.magpie.icon);
+  assert.equal(icon.hostname, "raw.githubusercontent.com");
+  assert.match(icon.pathname, /\/CRUDClass\/magpie-ego-reader\/main\/assets\/icon\.svg$/);
+  const svg = await readFile(path.join(root, "assets", "icon.svg"), "utf8");
+  assert.match(svg, /^<svg /);
+});

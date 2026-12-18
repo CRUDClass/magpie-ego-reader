@@ -1,5 +1,7 @@
 # magpie-ego-reader
 
+<img src="assets/icon.svg" width="96" alt="magpie-ego-reader icon">
+
 [![test](https://github.com/CRUDClass/magpie-ego-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/CRUDClass/magpie-ego-reader/actions/workflows/ci.yml)
 
 一个 [Magpie](https://github.com/yetone/magpie) 的 page-reader 插件：让 `web_fetch` 用本机 [ego(lite)](https://github.com/citrolabs/ego-lite) 浏览器读取页面正文。
@@ -13,7 +15,7 @@
 | Magpie | 需要带 search-hook `read` 支持的版本；本插件在 **0.1.6651** 实测。该能力在 2026-12-04 的 [e8afcfc5](https://github.com/yetone/magpie/commit/e8afcfc5) 加入，更早的版本没有 `Read pages with`。 |
 | ego(lite) | 已安装并**正在运行**；在 **0.6.5.32** 实测。下载：https://github.com/citrolabs/ego-lite |
 | ego-browser CLI | `ego-browser` 在 PATH，或位于 `~/.local/bin/ego-browser`，或用 `EGO_BROWSER_BIN` 指定绝对路径。`ego-browser --version` 应能输出版本。 |
-| 系统 | macOS 实测；Linux 未测试；Windows 未测试。 |
+| 系统 | macOS 已实测；ego(lite) 官方支持 macOS 和 Windows（Windows 未在本插件实测）；Linux 暂不在 ego(lite) 支持范围内。 |
 | 网络 | 能正常访问要读的 URL（在 ego(lite) 中能打开）。 |
 | 搜索 API | 可选：只读已知 URL 不需要；要继续用 `web_search` 时，另行配置 SearXNG / Tavily / Brave 等搜索 API。 |
 | Node.js | 只有开发和测试需要，要求 >=20。运行时由 Magpie 自带的 Bun 执行，安装插件不需要 Node。 |
@@ -98,6 +100,11 @@ jq -r .pageReader ~/.config/magpie/settings.json   # 应为 magpie-ego-reader:eg
 - `magpie.name` 一行 ≤80 字节；`magpie.summary` 的 en/zh 各一行 ≤300 字节。
 - 无运行时依赖、无 install script；Magpie 用自带 Bun 加载。
 - GitHub 仓库话题含 `magpie-plugin`；`LICENSE` 为 MIT，`repository` 与 npm 包元数据一致。
+- 不写死任何本机路径：`ego-browser` 从 `EGO_BROWSER_BIN`、`PATH` 和 `$HOME/.local/bin` 查；Windows 可在 `EGO_BROWSER_BIN` 里放 `ego-browser.exe` 的完整路径。
+
+## 实测页面
+
+`EGO_E2E=1` 的测试除了百度百科回归，还真实读取了：example.com、Python.org、RFC 9110 长文（>10 万字符）、Hacker News、中国政府网、httpbin（无 title 页面）、百度首页、MDN `Document.title`、GitHub 仓库页，以及一个本地 JavaScript 渲染 fixture。共 11 项通过。
 
 ## 开发
 

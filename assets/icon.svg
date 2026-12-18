@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="magpie-ego-reader">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12352d"/>
+      <stop offset="1" stop-color="#061713"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7d46b"/>
+      <stop offset="1" stop-color="#e9a23b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <path d="M70 56h94l22 22v110a14 14 0 0 1-14 14H70a14 14 0 0 1-14-14V70a14 14 0 0 1 14-14Z" fill="#f7f3e7"/>
+  <path d="M164 56v22h22" fill="#d8d0b8"/>
+  <rect x="84" y="88" width="62" height="10" rx="5" fill="#246957"/>
+  <rect x="84" y="112" width="86" height="8" rx="4" fill="#9eac9f"/>
+  <rect x="84" y="132" width="64" height="8" rx="4" fill="#9eac9f"/>
+  <rect x="84" y="152" width="50" height="8" rx="4" fill="#9eac9f"/>
+  <circle cx="181" cy="177" r="34" fill="url(#lens)"/>
+  <path d="M162 177c8-13 30-13 38 0-8 13-30 13-38 0Z" fill="#0d2b24"/>
+  <circle cx="181" cy="177" r="9" fill="#f7f3e7"/>
+  <circle cx="181" cy="177" r="4" fill="#0d2b24"/>
+</svg>
