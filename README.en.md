@@ -93,15 +93,20 @@ Then have an agent `web_fetch` a URL that returned 403 before: it should return 
 
 ## Automatic publishing
 
-`.github/workflows/publish.yml` runs on a pushed `v*` tag: it checks the tag equals `v` + the `package.json` version, runs `npm ci` and `npm test`, then runs `npm publish` with the repository secret `NPM_TOKEN`.
+`.github/workflows/publish.yml` runs on a pushed `v*` tag: it checks the tag equals `v` + the `package.json` version, runs `npm ci` and `npm test`, then runs `npm publish` through npm Trusted Publishing (OIDC). No long-lived token is used.
+
+One-time setup: bind the workflow as a trusted publisher in the npmjs.com Trusted Publisher section, or run (requires npm 2FA):
 
 ```sh
-# Bump package.json version to X.Y.Z and commit to main first
+npm trust github magpie-ego-reader --file publish.yml --repository CRUDClass/magpie-ego-reader --allow-publish --registry=https://registry.npmjs.org
+```
+
+Then push a tag:
+
+```sh
 git tag vX.Y.Z
 git push origin vX.Y.Z
 ```
-
-OIDC trusted publishing on npm is also possible: bind `publish.yml` in the npm website, or run `npm trust github magpie-ego-reader --file publish.yml --repository CRUDClass/magpie-ego-reader --allow-publish` (requires npm 2FA).
 
 ## Magpie plugin compliance
 

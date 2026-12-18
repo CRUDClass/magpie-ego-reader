@@ -95,15 +95,20 @@ jq -r .pageReader ~/.config/magpie/settings.json   # 应为 magpie-ego-reader:eg
 
 ## 自动发布
 
-`.github/workflows/publish.yml` 在推送 `v*` tag 时运行：先检查 tag 是否等于 `v` + `package.json` 的 version，再执行 `npm ci`、`npm test`，最后用仓库 secret `NPM_TOKEN` 执行 `npm publish`。
+`.github/workflows/publish.yml` 在推送 `v*` tag 时运行：先核对 tag 是否等于 `v` + `package.json` 的 version，再 `npm ci`、`npm test`，最后用 npm Trusted Publishing (OIDC) 执行 `npm publish`，不需要长期 token。
+
+首次需要把该 workflow 绑成受信任发布者（在 npmjs.com 的 Trusted Publisher，或在本机执行一次，需 2FA）：
 
 ```sh
-# 先把 package.json 的 version 改成 X.Y.Z 并提交到 main
+npm trust github magpie-ego-reader --file publish.yml --repository CRUDClass/magpie-ego-reader --allow-publish --registry=https://registry.npmjs.org
+```
+
+然后推送 tag 即可：
+
+```sh
 git tag vX.Y.Z
 git push origin vX.Y.Z
 ```
-
-也可以在 npm 网站用 OIDC Trusted Publisher 绑定 `publish.yml`（`npm trust github magpie-ego-reader --file publish.yml --repository CRUDClass/magpie-ego-reader --allow-publish`，需要 npm 2FA）。
 
 ## 插件规范符合性
 
